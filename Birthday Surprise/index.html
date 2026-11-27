@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun, MAMAH ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d6b36a;
+      --gold-light: #f5dfaa;
+      --dark: #080808;
+      --soft: #bcb5a8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(184, 142, 64, .13), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(184, 142, 64, .07), transparent 30%);
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* OPENING */
+
+    #opening {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at center, #242017 0%, #0a0907 60%, #050505 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #opening.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .opening-content {
+      max-width: 650px;
+      animation: appear 1.5s ease;
+    }
+
+    .small-label {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 11px;
+      margin-bottom: 25px;
+    }
+
+    .opening-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 75px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .opening-content p {
+      color: #c5beb2;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 38px;
+    }
+
+    .gold-button {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      background: linear-gradient(135deg, #282116, #100e0a);
+      padding: 16px 30px;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .gold-button:hover {
+      background: var(--gold);
+      color: #080808;
+      box-shadow: 0 0 30px rgba(214,179,106,.25);
+      transform: translateY(-3px);
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 100px 22px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 6vw, 53px);
+      text-align: center;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 25px;
+    }
+
+    .section-description {
+      max-width: 620px;
+      margin: auto;
+      text-align: center;
+      color: var(--soft);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding-top: 120px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 9vw, 100px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-content h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-content p {
+      color: #bcb5a8;
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .hero-line {
+      width: 70px;
+      height: 1px;
+      background: var(--gold);
+      margin: 35px auto;
+    }
+
+    .scroll-hint {
+      margin-top: 65px;
+      color: #8d8578;
+      font-size: 10px;
+      letter-spacing: 3px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    /* PHOTO */
+
+    #photo {
+      background: linear-gradient(180deg, #080808, #11100d, #080808);
+    }
+
+    .photo-frame {
+      max-width: 600px;
+      margin: 50px auto 30px;
+      padding: 10px;
+      border: 1px solid rgba(214,179,106,.65);
+      background: linear-gradient(135deg, #d6b36a, #3d2c12, #d6b36a);
+      box-shadow: 0 20px 80px rgba(0,0,0,.55);
+      position: relative;
+    }
+
+    .photo-inner {
+      border: 1px solid rgba(255,255,255,.2);
+      overflow: hidden;
+      background: #171717;
+    }
+
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 720px;
+      object-fit: contain;
+      transition: transform .7s;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 19px;
+      font-style: italic;
+      margin-top: 30px;
+    }
+
+    /* WISHES */
+
+    #wishes {
+      text-align: center;
+    }
+
+    .wish-card {
+      max-width: 750px;
+      margin: 45px auto 0;
+      padding: 45px 35px;
+      border: 1px solid rgba(214,179,106,.25);
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+    }
+
+    .wish-card p {
+      color: #d0c9bc;
+      line-height: 2.1;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .wish-card .prayer {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 23px;
+      line-height: 1.7;
+      margin-top: 30px;
+    }
+
+    /* LETTER */
+
+    #letter {
+      background: #100f0c;
+    }
+
+    .letter {
+      max-width: 750px;
+      margin: 45px auto 0;
+      padding: 50px 45px;
+      border: 1px solid rgba(214,179,106,.3);
+      background: rgba(0,0,0,.25);
+      position: relative;
+       transform-origin: top center;
+  perspective: 1000px;
+  transition: box-shadow .8s ease;
+    }
+
+    .letter::before {
+      content: "❝";
+      position: absolute;
+      top: -35px;
+      left: 30px;
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: 75px;
+    }
+
+    .letter p {
+      color: #d0c9bc;
+      font-size: 14px;
+      line-height: 2.1;
+      margin-bottom: 22px;
+    }
+
+    .letter .signature {
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-style: italic;
+      margin-top: 35px;
+    }
+
+/* ANIMASI SURAT CINTA */
+
+.letter.letter-open {
+  animation: letterOpen 1.6s ease both;
+  box-shadow: 0 0 35px rgba(214,179,106,.18);
+}
+
+@keyframes letterOpen {
+  0% {
+    opacity: 0.4;
+    transform: perspective(1000px) rotateX(-12deg) translateY(35px);
+    filter: blur(3px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(3deg) translateY(-5px);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0);
+    filter: blur(0);
+  }
+}
+
+    /* SECRET */
+
+    #secret {
+      text-align: center;
+      padding-bottom: 130px;
+    }
+
+    .secret-box {
+      max-width: 650px;
+      margin: 45px auto 0;
+      padding: 45px 25px;
+      border: 1px solid rgba(214,179,106,.35);
+      background: linear-gradient(135deg, #17140e, #0b0b0b);
+    }
+
+    #secret-message {
+      display: none;
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      line-height: 1.7;
+      margin-top: 30px;
+      animation: appear 1s ease;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(214,179,106,.2);
+      padding: 35px 20px;
+      text-align: center;
+      color: #8f887c;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ANIMATIONS */
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      z-index: 5;
+      pointer-events: none;
+      color: var(--gold);
+      animation: fall linear forwards;
+      opacity: .7;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold-light);
+      animation: twinkle 2s infinite alternate;
+      opacity: .5;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinkle {
+      from { opacity: .15; transform: scale(.7); }
+      to { opacity: .9; transform: scale(1.3); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 600px) {
+      section {
+        padding: 75px 18px;
+      }
+
+      .wish-card,
+      .letter {
+        padding: 35px 23px;
+      }
+
+      .letter::before {
+        left: 15px;
+      }
+
+      .photo-frame {
+        margin-top: 35px;
+      }
+
+      .hero-content p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    <audio id="backsound" loop>
+  <source src="gemilang.mp3" type="audio/mpeg">
+</audio>
+
+  <!-- HALAMAN PEMBUKA -->
+  <div id="opening">
+    <div class="opening-content">
+      <div class="small-label">A SPECIAL GIFT FOR SOMEONE SPECIAL</div>
+
+      <h1>SELAMAT ULANG TAHUN<br>
+<span class="gold"><i>MAMAH</i></span></h1>
+
+      <p>
+        Ada seseorang yang begitu berarti dalam hidupku.
+        Seseorang yang kasih sayangnya tidak pernah bisa
+        digantikan oleh apa pun.
+      </p>
+
+      <button class="gold-button" onclick="openGift()">
+        BUKA HADIAH MAMAH
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="section-label">A DAY TO CELEBRATE YOU</div>
+
+      <h1>
+    SELAMAT ULANGTAHUN <br>
+        <span>MAMAH.</span>
+      </h1>
+
+      <p>
+        Hari ini bukan hanya tentang bertambahnya usia,
+        tetapi tentang merayakan seseorang yang telah
+        memberikan begitu banyak cinta dan kebaikan
+        dalam hidupku.
+      </p>
+
+      <div class="hero-line"></div>
+
+      <p class="gold serif" style="font-size:20px;">
+        Terima kasih telah menjadi rumah terbaik untukku.
+      </p>
+
+      <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
+    </div>
+  </section>
+
+  <!-- FOTO MAMAH -->
+  <section id="photo">
+    <div class="container">
+      <div class="section-label">A BEAUTIFUL MEMORY</div>
+
+      <h2 class="section-title">
+        Sebuah Kenangan,<br>
+        <span class="gold"><i>Sejuta Makna.</i></span>
+      </h2>
+
+      <p class="section-description">
+        Tidak semua kebahagiaan harus diabadikan dengan
+        kata-kata. Ada momen sederhana yang akan selalu
+        punya tempat istimewa di hati.
+      </p>
+
+      <div class="photo-frame">
+        <div class="photo-inner">
+          <img src="FOTO AA DAN MAMAH.png" alt="Foto kenangan Mamah bersama Aa">
+        </div>
+      </div>
+
+      <div class="photo-caption">
+        "One of my favorite memories with you."
+      </div>
+    </div>
+  </section>
+
+  <!-- DOA -->
+  <section id="wishes">
+    <div class="container">
+      <div class="section-label">MY WISHES FOR YOU</div>
+
+      <h2 class="section-title">
+        Doa Terbaik<br>
+        <span class="gold"><i>Untuk MAMAH.</i></span>
+      </h2>
+
+      <div class="wish-card">
+        <p>
+          Selamat ulang tahun, MAMAH tersayang.
+          Semoga setiap langkah MAMAH selalu ditemani
+          kebahagiaan, kesehatan, dan keberkahan.
+        </p>
+
+        <p>
+          Semoga segala lelah yang pernah MAMAH rasakan
+          digantikan dengan kebahagiaan yang berlipat ganda.
+          Semoga semua doa dan harapan MAMAH satu per satu
+          menemukan jalannya untuk menjadi kenyataan.
+        </p>
+
+        <p>
+          Semoga Allah selalu melindungi MAMAH,
+          memberikan umur yang panjang dan berkah,
+          melapangkan rezeki, serta menjaga MAMAH
+          dalam setiap keadaan.
+        </p>
+
+        <div class="prayer">
+          "Semoga MAMAH selalu sehat,<br>
+          bahagia, dan selalu dalam lindungan Allah."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURAT -->
+  <section id="letter">
+    <div class="container">
+      <div class="section-label">A LETTER FROM MY HEART</div>
+
+      <h2 class="section-title">
+        Untuk MAMAH,<br>
+        <span class="gold"><i>Dengan Segala Cinta.</i></span>
+      </h2>
+
+      <div class="letter">
+        <p>
+          MAMAH,
+        </p>
+
+        <p>
+          Aa bukan anak yang selalu pandai
+          mengungkapkan rasa sayang. Mungkin juga ada
+          banyak hal yang belum sempat aa katakan
+          secara langsung ke MAMAH.
+        </p>
+
+        <p>
+          Tapi satu hal yang ingin MAMAH tahu,
+          aa sangat bersyukur karena Allah telah
+          menghadirkan MAMAH di hidup aa.
+        </p>
+
+        <p>
+          Terima kasih untuk setiap pengorbanan,
+          perhatian, doa, kesabaran, dan kasih sayang
+          yang selama ini MAMAH kasih ke aa. Bahkan untuk
+          hal-hal kecil yang mungkin tidak pernah
+          aa sadari, semuanya begitu berarti.
+        </p>
+
+        <p>
+          Aa tau gaada hadiah yang bener-bener
+          bisa balas semua yang udah MAMAH kasih ke aa.
+          Gaada kata-kata yang cukup untuk
+          menggambarkan betapa berharganya MAMAH buat aa.
+        </p>
+
+        <p>
+          Aa cuman berharap suatu hari nanti aa
+          bisa buat MAMAH senyum bangga, memberikan
+          kebahagiaan, dan membalas sedikit demi sedikit
+          semua kebaikan MAMAH.
+        </p>
+
+        <p>
+          Maaf ya mah kalo selama ini aa belum bisa ngasih
+          apa apa ke mamah, aa cuman bisa nyusahin mamah sama ayah.
+          Doain aa terus ya mah. 
+        </p>
+
+
+        <div class="signature">
+          Dengan penuh cinta,<br>
+          Anakmu ❤️
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESAN RAHASIA -->
+  <section id="secret">
+    <div class="container">
+      <div class="section-label">ONE LAST THING</div>
+
+      <h2 class="section-title">
+        Ada Satu Hal<br>
+        <span class="gold"><i>Yang mau aa bilang.</i></span>
+      </h2>
+
+      <p class="section-description">
+        Sebelum halaman ini berakhir, ada satu pesan
+        kecil yang mau aa sampai ucapin khusus untuk MAMAH.
+      </p>
+
+      <div class="secret-box">
+        <div class="gold serif" style="font-size:25px;">
+          A little message for you
+        </div>
+
+        <p style="color:#aaa; margin:18px 0 25px; font-size:13px;">
+          Klik tombol di bawah untuk membukanya.
+        </p>
+
+        <button class="gold-button" onclick="revealMessage()">
+          BUKA PESAN TERAKHIR ❤️
+        </button>
+
+        <div id="secret-message">
+          Mah, Aa ngga minta MAMAH buat beliin apa yang aa mau.
+          Aa cuman mau MAMAH selalu sehat,panjang umur dan bahagia.
+
+          <br><br>
+
+          Kalo suatu hari nanti Aa berhasil raih
+          semua impian aa,salah satu dari banyaknya orang 
+          yang mau aa ajak buat nikmatin hasilnya adalah MAMAH.
+
+          <br><br>
+
+          Aa sayang mamah. ❤️
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- HADIAH PELUKAN UNTUK MAMAH -->
+
+<section id="hug-section">
+  <div class="container" style="text-align:center;">
+    <div class="section-label">A WARM HUG FROM AA</div>
+
+    <h2 class="section-title">
+      Satu Pelukan<br>
+      <span class="gold"><i>Untuk MAMAH.</i></span>
+    </h2>
+
+    <p class="section-description">
+      Walaupun Aa tidak selalu bisa mengungkapkannya,
+      ada satu hal yang ingin Aa berikan untuk MAMAH.
+    </p>
+
+    <button class="gold-button" onclick="giveHug()"
+      style="margin-top:35px;">
+      PELUK MAMAH DARI AA ❤️
+    </button>
+
+    <div id="hug-message" style="display:none; margin-top:40px;">
+      <div style="font-size:65px; animation: float 2s infinite;">
+        🤗❤️
+      </div>
+
+      <h2 class="serif gold"
+        style="font-size:30px; margin:25px 0;">
+        A Big Hug For You, Mamah.
+      </h2>
+
+      <p style="color:#d0c9bc; line-height:2;">
+        Sejauh apa pun Aa melangkah,
+        MAMAH akan selalu menjadi rumah Aa.<br><br>
+
+        Mungkin Aa belum bisa memberikan semua
+        yang MAMAH inginkan sekarang,
+        tapi Aa akan terus berusaha menjadi
+        anak yang bisa MAMAH banggakan.<br><br>
+
+        Terima kasih sudah menjadi MAMAH terbaik
+        dalam hidup Aa.<br><br>
+
+        Aa sayang MAMAH, selalu. ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer>
+    Made with <span>LOVE</span>, especially for MAMAH.<br>
+    Selamat ulang tahun, MAMAH. ❤️
+  </footer>
+
+  <script>
+  
+function openGift() {
+  const music = document.getElementById("backsound");
+
+  music.volume = 0.5;
+
+  music.play().catch(error => {
+    console.log("Musik gagal diputar:", error);
+  });
+
+  document.getElementById("opening").classList.add("hide");
+
+  createPetals(35);
+
+  setTimeout(() => {
+    document.getElementById("hero").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 400);
+}
+
+    function revealMessage() {
+      const message = document.getElementById("secret-message");
+
+      message.style.display = "block";
+
+      createPetals(45);
+
+      message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+function giveHug() {
+  const hugMessage = document.getElementById("hug-message");
+
+  hugMessage.style.display = "block";
+
+  createPetals(60);
+
+  hugMessage.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+    function createPetals(amount) {
+      for (let i = 0; i < amount; i++) {
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+        petal.innerHTML = Math.random() > 0.5 ? "✦" : "✧";
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = (10 + Math.random() * 15) + "px";
+        petal.style.animationDuration = (5 + Math.random() * 7) + "s";
+        petal.style.animationDelay = (Math.random() * 3) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+          petal.remove();
+        }, 15000);
+      }
+    }
+
+
+ // EFEK MESIN TIK PADA SURAT
+
+const letterElement = document.querySelector(".letter");
+
+async function typeLetter() {
+  const paragraphs = letterElement.querySelectorAll("p");
+
+  for (const paragraph of paragraphs) {
+    const originalText = paragraph.textContent;
+    paragraph.textContent = "";
+
+    for (const character of originalText) {
+      paragraph.textContent += character;
+
+      let delay = 22;
+
+      if (".,!?".includes(character)) {
+        delay = 180;
+      }
+
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 450));
+  }
+}
+
+const letterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      letterElement.classList.add("letter-open");
+      typeLetter();
+      letterObserver.unobserve(letterElement);
+    }
+  });
+}, {
+  threshold: 0.25
+});
+
+letterObserver.observe(letterElement);
+
+
+    // Efek bintang kecil
+    function createStars() {
+      for (let i = 0; i < 18; i++) {
+        const star = document.createElement("div");
+
+        star.className = "sparkle";
+        star.innerHTML = "✦";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.fontSize = (8 + Math.random() * 12) + "px";
+        star.style.animationDelay = Math.random() * 3 + "s";
+
+        document.getElementById("hero").appendChild(star);
+      }
+    }
+
+    createStars();
+  </script>
+
+<!-- LAYAR PENUTUP SPESIAL -->
+<section id="closing-screen">
+  <div class="closing-stars"></div>
+
+  <div class="closing-content">
+    <div class="closing-heart">❤️</div>
+
+    <h1>Untuk Mamah Tersayang</h1>
+
+    <p>
+      Terima kasih sudah menjadi alasan Aa
+      untuk terus berjuang.
+      <br><br>
+      Selamat ulang tahun, Mamah.
+      <br><br>
+      Aa sayang Mamah, hari ini,
+      esok, dan selamanya. ❤️
+    </p>
+
+    <button onclick="createPetals(60)">
+      Peluk Mamah Sekali Lagi ❤️
+    </button>
+  </div>
+</section>
+
+</body>
+</html>
